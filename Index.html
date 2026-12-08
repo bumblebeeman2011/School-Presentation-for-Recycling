@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protecting Our Environment</title>
+  <style>
+    :root {
+      --green: #238443;
+      --dark-green: #176333;
+      --light-green: #eaf6ed;
+      --blue: #2878c7;
+      --ink: #202820;
+      --muted: #536057;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    .slide {
+      display: none;
+      min-height: 100vh;
+      padding: 48px clamp(20px, 6vw, 88px) 110px;
+    }
+
+    .slide.active { display: block; }
+
+    .slide-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 { line-height: 1.2; }
+
+    h1 {
+      margin: 0 0 22px;
+      text-align: center;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+    }
+
+    h2 {
+      margin: 0 0 26px;
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: var(--dark-green);
+    }
+
+    p, li { font-size: 1.05rem; }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .title-flash {
+      animation: green-blue 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes green-blue {
+      from { color: #218443; }
+      to { color: #2878c7; }
+    }
+
+    .hero {
+      min-height: 65vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .art-row {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 42px);
+      flex-wrap: wrap;
+      margin: 34px auto 10px;
+    }
+
+    .art-item {
+      width: 145px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .art-item svg {
+      width: 130px;
+      height: 130px;
+      display: block;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #dce8dd;
+      border-radius: 16px;
+      padding: 22px 24px;
+      background: #fff;
+      box-shadow: 0 5px 16px rgba(30, 70, 40, 0.07);
+    }
+
+    .card ul { padding-left: 22px; }
+    .card li { margin: 7px 0; }
+
+    .center-card {
+      max-width: 720px;
+      margin: 20px auto 0;
+    }
+
+    .term {
+      border-left: 7px solid var(--green);
+      background: var(--light-green);
+    }
+
+    .term:nth-child(2) { border-left-color: var(--blue); }
+    .term:nth-child(3) { border-left-color: #d99725; }
+
+    .term-word {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #d5efdc;
+      color: #15582d;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .term:nth-child(2) .term-word {
+      background: #dcecff;
+      color: #18558e;
+    }
+
+    .term:nth-child(3) .term-word {
+      background: #fff0cf;
+      color: #80530b;
+    }
+
+    .recycling-title {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #111;
+    }
+
+    .note {
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #f1f6f2;
+      color: #39483c;
+    }
+
+    .stat {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--dark-green);
+    }
+
+    .button {
+      position: fixed;
+      bottom: 20px;
+      display: inline-block;
+      z-index: 5;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: var(--green);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.2);
+    }
+
+    .button:hover { background: var(--dark-green); }
+    .button:focus-visible { outline: 3px solid #1e6eb1; outline-offset: 3px; }
+    #homeButton { left: 20px; }
+    #nextButton { right: 20px; }
+
+    .small { font-size: 0.92rem; color: var(--muted); }
+    .source-links a { color: #165f35; }
+
+    @media (max-width: 700px) {
+      .slide { padding-top: 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .button { bottom: 12px; padding: 11px 13px; font-size: 0.9rem; }
+      #homeButton { left: 12px; }
+      #nextButton { right: 12px; }
+      body { padding-bottom: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .title-flash { animation: none; color: var(--green); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Main title -->
+  <main>
+    <section class="slide active" aria-label="Main page">
+      <div class="slide-inner hero">
+        <h1 class="title-flash">
+          Protecting our Environment Through Raising Attention to our Living Styles
+        </h1>
+        <p class="intro">
+          Small choices—like recycling, reusing, and reducing what we throw away—can help
+          protect our community and the environment.
+        </p>
+
+        <div class="art-row" aria-label="Illustrations of recyclable materials">
+          <!-- Cardboard box -->
+          <div class="art-item">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Cardboard box">
+              <path d="M25 47 70 25l45 22-45 23z" fill="#d9a86c" stroke="#80572e" stroke-width="3"/>
+              <path d="M25 47v53l45 23V70z" fill="#bd8148" stroke="#80572e" stroke-width="3"/>
+              <path d="M115 47v53l-45 23V70z" fill="#cc9256" stroke="#80572e" stroke-width="3"/>
+              <path d="m49 36 45 22M70 70v53" stroke="#80572e" stroke-width="3" fill="none"/>
+              <path d="M57 83h26" stroke="#f4dfbb" stroke-width="5"/>
+            </svg>
+            Cardboard
+          </div>
+
+          <!-- Paper -->
+          <div class="art-item">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Sheets of paper">
+              <path d="M35 28h55l18 18v69H35z" fill="#f3f5ef" stroke="#63736a" stroke-width="3"/>
+              <path d="M90 28v20h18" fill="#dce8dd" stroke="#63736a" stroke-width="3"/>
+              <path d="M48 63h46M48 76h46M48 89h36" stroke="#82a08a" stroke-width="4" stroke-linecap="round"/>
+              <path d="M25 38v76" stroke="#c3d6c6" stroke-width="4"/>
+            </svg>
+            Paper
+          </div>
+
+          <!-- Plastic bottle -->
+          <div class="art-item">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Plastic bottle">
+              <path d="M57 26h26v14l8 10v60c0 8-5 12-13 12H56c-8 0-13-4-13-12V50l8-10V26z"
+                    fill="#d5edf0" stroke="#39818b" stroke-width="3"/>
+              <path d="M57 26h26v10H57z" fill="#4a9a62" stroke="#287345" stroke-width="2"/>
+              <path d="M49 71h42M49 91h42" stroke="#8ac4c8" stroke-width="3"/>
+              <path d="M58 25v-7h24v7" fill="#4a9a62" stroke="#287345" stroke-width="2"/>
+            </svg>
+            Plastic bottle
+          </div>
+
+          <!-- Metal can -->
+          <div class="art-item">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Metal can">
+              <path d="M42 43c0-7 12-12 28-12s28 5 28 12v60c0 7-12 12-28 12s-28-5-28-12z"
+                    fill="#d7dee0" stroke="#657176" stroke-width="3"/>
+              <ellipse cx="70" cy="43" rx="28" ry="12" fill="#edf1f1" stroke="#657176" stroke-width="3"/>
+              <path d="M42 103c0 7 12 12 28 12s28-5 28-12" fill="none" stroke="#657176" stroke-width="3"/>
+              <path d="M53 69h34" stroke="#9eabad" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            Metal can
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Recycling -->
+    <section class="slide" aria-label="Recycling">
+      <div class="slide-inner">
+        <h2 class="recycling-title">Recycling</h2>
+        <p class="intro">
+          Recycling rules can change. Empty and rinse containers, flatten cardboard, and check
+          the current Hamilton-area sorting guide if you are unsure.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Paper &amp; cardboard</h3>
+            <ul>
+              <li>Newspapers, flyers, and magazines</li>
+              <li>Office paper, envelopes, and greeting cards</li>
+              <li>Clean cardboard shipping and cereal boxes</li>
+              <li>Paper egg cartons and paper bags</li>
+              <li>Clean paper packaging and cartons, where accepted locally</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Plastic</h3>
+            <ul>
+              <li>Empty plastic drink and household-product bottles</li>
+              <li>Plastic food tubs, cups, and containers accepted locally</li>
+              <li>Plastic lids and caps, if allowed by the local guide</li>
+              <li>Rinse containers and put loose items in the blue box</li>
+              <li>Do not assume plastic bags or foam are accepted—check first</li>
+            </ul>
+          </article>
+        </div>
+
+        <article class="card center-card">
+          <h3>Metal &amp; tin</h3>
+          <ul>
+            <li>Empty aluminum drink cans</li>
+            <li>Steel and tin food cans, rinsed clean</li>
+            <li>Clean aluminum food trays and foil, if accepted locally</li>
+            <li>Empty metal lids</li>
+          </ul>
+        </article>
+
+        <article class="card center-card">
+          <h3>Glass</h3>
+          <p>Glass bottles and jars may be accepted in the local recycling program. Empty them,
+          rinse them, and check the local guide for preparation instructions.</p>
+        </article>
+
+        <p class="note">
+          <strong>Remember:</strong> “Recyclable” depends on the local collection program.
+          Keep food and liquids out of recycling, and check the City of Hamilton or Circular
+          Materials guide before putting an unusual item in the blue box.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 3: Highlighted terms -->
+    <section class="slide" aria-label="Highlighted terms">
+      <div class="slide-inner">
+        <h2>Highlighted Terms</h2>
+        <p class="intro">The three R’s are simple ways to help reduce the waste we send to landfill.</p>
+
+        <div class="grid">
+          <article class="card term">
+            <span class="term-word">Reducing</span>
+            <p>Use fewer disposable items in the first place. Choose products with less packaging,
+              bring a reusable water bottle, and avoid buying things you do not need.</p>
+          </article>
+
+          <article class="card term">
+            <span class="term-word">Reusing</span>
+            <p>Use an item again instead of throwing it away. Repair it, refill it, donate it,
+              or find a new purpose for it.</p>
+          </article>
+
+          <article class="card term" style="grid-column: 1 / -1;">
+            <span class="term-word">Recycling</span>
+            <p>Sort accepted materials so they can be collected and made into new products.
+              Recycling helps, but reducing and reusing usually prevent waste earlier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Composting plan, Step 1 and Step 2 -->
+    <section class="slide" aria-label="Composting plan">
+      <div class="slide-inner">
+        <h2>Our Composting Plan</h2>
+        <p class="intro">Before installing a composter, our school should get permission and make a
+          clear plan for caring for it.</p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Step 1: Learn about composting</h3>
+
+            <p><strong>1. What types of composters are there?</strong><br>
+              Backyard bins, tumblers, open piles, worm (vermicompost) bins, and larger
+              community or school compost systems.</p>
+
+            <p><strong>2. How do you make a composter?</strong><br>
+              Choose a sturdy, ventilated bin with a lid and drainage, place it on suitable
+              ground, and follow the manufacturer’s or local program’s instructions. A school
+              should get permission before building or placing one.</p>
+
+            <p><strong>3. What do you need to know to keep it going?</strong><br>
+              Add a mix of “greens” (such as fruit and vegetable scraps) and “browns” (such as
+              dry leaves or shredded uncoated cardboard). Keep it damp, not soggy; add air by
+              turning it when appropriate; and keep out meat, dairy, and other items not allowed
+              by the school’s compost program.</p>
+          </article>
+
+          <article class="card">
+            <h3>Step 2: Plan the school program</h3>
+
+            <p><strong>1. Who do we ask for permission?</strong><br>
+              The teacher leading the project, school principal, and school board or property
+              manager. Ask the local compost or waste program for guidance too.</p>
+
+            <p><strong>2. Where and when?</strong><br>
+              Choose a level, accessible outdoor spot approved by the school—ideally convenient
+              for use but away from doors and busy play areas. Set it up after permission,
+              supplies, and a care schedule are ready.</p>
+
+            <p><strong>3. How will students know what goes in?</strong><br>
+              Put clear picture signs above labeled bins, explain the rules in class, and list
+              accepted and not-accepted items.</p>
+
+            <p><strong>4. Who checks it, and how often?</strong><br>
+              A small student green team with an adult supervisor can check it every school day
+              and have an adult review it weekly.</p>
+
+            <p><strong>5. What happens to finished compost?</strong><br>
+              When ready, use it for an approved school garden or landscaping project. The
+              teacher or grounds staff should approve and supervise moving it.</p>
+          </article>
+        </div>
+
+        <p class="note">
+          Follow the school’s rules and the local compost program’s accepted-material list.
+          The plan should be approved by an adult before students handle or move compost.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 5: Waste production -->
+    <section class="slide" aria-label="Waste production">
+      <div class="slide-inner">
+        <h2>Waste Production</h2>
+        <p class="intro">
+          We can be better environmental stewards by preventing waste, sorting items correctly,
+          and caring for the places where we live.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Ways to help</h3>
+            <ul>
+              <li>Reduce packaging and choose reusable bags, bottles, and lunch containers.</li>
+              <li>Repair, share, donate, or reuse items before replacing them.</li>
+              <li>Sort paper, containers, and other accepted items using the local guide.</li>
+              <li>Keep food scraps in the correct organics or compost program.</li>
+              <li>Buy only what you need and choose durable products.</li>
+              <li>Keep parks and waterways clean; never litter.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>How much waste?</h3>
+            <p>
+              A single, current official figure for the average amount of waste produced by a
+              Hamilton resident each week can be difficult to compare: household garbage,
+              recycling, and organics may be counted separately.
+            </p>
+            <p class="stat">Illustrative estimate: about 15 kg per person per week</p>
+            <p>
+              This example uses 800 kg per person per year divided by 52 weeks
+              (about 15.4 kg per week). If that rate continued for 80 years, it would equal
+              about <strong>64,000 kg, or 64 tonnes</strong>.
+            </p>
+            <p class="small">
+              This is a simplified classroom estimate, not a measured Hamilton weekly rate or
+              a prediction of one person’s actual lifetime waste. The total changes depending
+              on what types of waste are included and how a person lives.
+            </p>
+          </article>
+        </div>
+
+        <article class="card center-card">
+          <h3>Be a good steward</h3>
+          <p>Look after shared spaces, use resources thoughtfully, follow local recycling and
+            composting rules, and encourage others by setting a good example. Small actions
+            become more powerful when a whole community takes part.</p>
+        </article>
+
+        <p class="small source-links">
+          Check current local recycling instructions:
+          <a href="https://www.hamilton.ca/home-neighbourhood/garbage-recycling" target="_blank" rel="noopener noreferrer">City of Hamilton: Garbage &amp; Recycling</a>
+          and
+          <a href="https://www.circularmaterials.ca/resident-communities/hamilton/" target="_blank" rel="noopener noreferrer">Circular Materials: Hamilton</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <button id="homeButton" class="button" type="button" hidden>Return to main page</button>
+  <button id="nextButton" class="button" type="button">Continue to next page</button>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const homeButton = document.getElementById("homeButton");
+    const nextButton = document.getElementById("nextButton");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      currentSlide = index;
+
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === currentSlide);
+      });
+
+      homeButton.hidden = currentSlide === 0;
+      nextButton.hidden = currentSlide === slides.length - 1;
+
+      // Start each new slide at the top.
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+      }
+    });
+
+    homeButton.addEventListener("click", () => showSlide(0));
+  </script>
+</body>
+</html>
